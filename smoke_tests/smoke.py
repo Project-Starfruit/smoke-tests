@@ -4,10 +4,10 @@
     python -m smoke_tests.smoke --url wss://<host>/session --person <id> --expect-close 4451
 
 The default run checks /health and /readyz, then one session: session.ready, the turn-0 greeting audio, and
-the child fixtures in smoke_audio/ (a knowledge question, a Chinese word request, and the urgent danger
+the child fixtures in smoke_audio/ (a knowledge question, a Chinese word request, and the danger
 fixture), each answered with stt.final, agent.message and audio (first_audio_ms counts from the end of the child's speech;
 greeting_first_audio_ms from session.start), then session.end and close 1000. The token
-is never printed. Delegation and urgent routing show in the service's logs as lc_delegation and lc_urgent. With
+is never printed. Delegation shows in the service's logs as lc_delegation. With
 SMOKE_KEY set the session writes nothing (no child-model events, Conversation, distill or training).
 """
 from __future__ import annotations

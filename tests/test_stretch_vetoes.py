@@ -21,7 +21,7 @@ def stretch_card(monkeypatch):
         events = []
         now = 0.0
         tracer = SimpleNamespace(event=lambda kind, **data: events.append({"kind": kind, **data}))
-        lc = SessionLifecycle(LocalChildStore(), arm or TextArm(lambda _: "Okay!"), "test-child", urgent=None,
+        lc = SessionLifecycle(LocalChildStore(), arm or TextArm(lambda _: "Okay!"), "test-child",
                               library=lib, tracer=tracer, clock=lambda: now)
         lc.open()
         lc.stretch = StretchController([lesson])
@@ -43,10 +43,10 @@ def stretch_card(monkeypatch):
 @pytest.mark.parametrize(
     "interruption,kind",
     [
-        pytest.param("Look! The garbage truck is outside!", "topic", id="explicit-topic-switch"),
+        pytest.param("Let's play blocks now!", "topic", id="explicit-topic-switch"),
         pytest.param("No more Chinese.", "refused", id="explicit-refusal"),
-        pytest.param("Can fish fly up in the sky?", "topic", id="markerless-topic-switch"),
-        pytest.param("为什么小鱼不会飞", "topic", id="markerless-topic-switch-zh"),
+        pytest.param("Can we play hide and seek?", "topic", id="asked-topic-switch"),
+        pytest.param("我们玩别的", "topic", id="topic-switch-zh"),
     ],
 )
 def test_interruption_yields_on_the_same_reply(stretch_card, interruption, kind):
